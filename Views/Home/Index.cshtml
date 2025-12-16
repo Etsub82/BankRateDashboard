@@ -1,0 +1,26 @@
+﻿@model IEnumerable<BankRateDashboard.Models.Rate>
+
+<h2>Latest Rates</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Bank</th>
+            <th>Currency</th>
+            <th>Buy</th>
+            <th>Sell</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.BankName</td>
+                <td>@r.Currency</td>
+                <td>@r.BuyRate</td>
+                <td>@r.SellRate</td>
+                <td>@r.DateScraped.ToLocalTime().ToString("g")</td>
+            </tr>
+        }
+    </tbody>
+</table>
