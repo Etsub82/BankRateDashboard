@@ -1,0 +1,55 @@
+@model IEnumerable<BankRateDashboard.Models.Rate>
+@{
+    ViewData["Title"] = $"{ViewBag.Currency} History";
+}
+
+<!-- Page header -->
+<div class="page-header">
+    <div>
+        <h4>@ViewBag.Currency / ETB — Historical Rates</h4>
+        <div class="subtitle">@ViewBag.Bank &nbsp;·&nbsp; Last 30 days</div>
+    </div>
+    <a asp-action="Index" class="btn-refresh">← Back to Rates</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="bank-section">
+        <div class="empty-state">
+            <div class="icon">📉</div>
+            <div class="fw-semibold">No historical data available</div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="bank-section">
+        <div class="bank-header">
+            <div class="bank-name">@ViewBag.Bank</div>
+            <span class="bank-count">@Model.Count() records</span>
+        </div>
+        <div class="table-responsive">
+            <table class="rates-table history-table w-100">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th class="text-end">Buy Rate</th>
+                        <th class="text-end">Sell Rate</th>
+                        <th class="text-end">Spread</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model)
+                    {
+                        <tr>
+                            <td class="rate-date fw-semibold">@r.DateScraped.ToString("MMMM dd, yyyy")</td>
+                            <td class="text-end rate-buy">@r.BuyRate.ToString("F4")</td>
+                            <td class="text-end rate-sell">@r.SellRate.ToString("F4")</td>
+                            <td class="text-end rate-spread">@((r.SellRate - r.BuyRate).ToString("F4"))</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

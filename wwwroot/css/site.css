@@ -1,22 +1,262 @@
-html {
-  font-size: 14px;
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --success: #16a34a;
+    --info: #0891b2;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+    --shadow: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -1px rgba(0,0,0,.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -2px rgba(0,0,0,.05);
+    --radius: 12px;
+    --radius-sm: 8px;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
+* { box-sizing: border-box; }
 
 body {
-  margin-bottom: 60px;
+    background: #f1f5f9;
+    color: var(--text);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    font-size: 14px;
+}
+
+/* ── Navbar ── */
+.navbar {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%) !important;
+    box-shadow: 0 2px 12px rgba(0,0,0,.25);
+    padding: 0.75rem 0;
+}
+.navbar-brand {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -.3px;
+    color: #fff !important;
+}
+.navbar-brand .brand-icon { font-size: 1.3rem; margin-right: 6px; }
+.nav-link { color: rgba(255,255,255,.75) !important; font-weight: 500; transition: color .2s; }
+.nav-link:hover { color: #fff !important; }
+
+/* ── Page header ── */
+.page-header {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.page-header h4 { font-size: 1.35rem; font-weight: 700; margin: 0; }
+.page-header .subtitle { font-size: .82rem; opacity: .8; margin-top: 2px; }
+
+/* ── Refresh button ── */
+.btn-refresh {
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.3);
+    color: #fff;
+    border-radius: 8px;
+    padding: .45rem 1rem;
+    font-size: .82rem;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+    transition: background .2s, transform .15s;
+    white-space: nowrap;
+}
+.btn-refresh:hover { background: rgba(255,255,255,.25); color: #fff; transform: translateY(-1px); }
+
+/* ── Currency filter pills ── */
+.filter-bar {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: .75rem 1rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    align-items: center;
+}
+.filter-label { font-size: .75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px; margin-right: .25rem; }
+.filter-pill {
+    padding: .3rem .75rem;
+    border-radius: 20px;
+    font-size: .78rem;
+    font-weight: 600;
+    border: 1.5px solid var(--border);
+    color: var(--text-muted);
+    background: var(--surface-2);
+    text-decoration: none;
+    transition: all .15s;
+    line-height: 1.4;
+}
+.filter-pill:hover { border-color: var(--primary); color: var(--primary); background: #eff6ff; }
+.filter-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+/* ── Best rates cards ── */
+.best-rates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: .75rem;
+    margin-bottom: 1.5rem;
+}
+.best-rate-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 1rem 1.1rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    transition: box-shadow .2s, transform .2s;
+    position: relative;
+    overflow: hidden;
+}
+.best-rate-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), #60a5fa);
+}
+.best-rate-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.best-rate-card .currency { font-size: 1rem; font-weight: 800; color: var(--primary); }
+.best-rate-card .label { font-size: .7rem; color: var(--text-muted); font-weight: 500; margin: 2px 0 4px; text-transform: uppercase; letter-spacing: .4px; }
+.best-rate-card .rate { font-size: 1.15rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.best-rate-card .bank { font-size: .72rem; color: var(--text-muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── Bank section ── */
+.bank-section {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+}
+.bank-header {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-bottom: 1px solid var(--border);
+    padding: .75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.bank-name {
+    font-weight: 700;
+    font-size: .95rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+.bank-name::before {
+    content: '';
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+}
+.bank-count {
+    font-size: .72rem;
+    font-weight: 600;
+    background: #dbeafe;
+    color: var(--primary);
+    padding: .2rem .6rem;
+    border-radius: 20px;
+}
+
+/* ── Rates table ── */
+.rates-table { width: 100%; border-collapse: collapse; }
+.rates-table thead th {
+    background: #f8fafc;
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--text-muted);
+    padding: .6rem 1rem;
+    border-bottom: 1px solid var(--border);
+}
+.rates-table tbody tr {
+    border-bottom: 1px solid #f1f5f9;
+    transition: background .12s;
+}
+.rates-table tbody tr:last-child { border-bottom: none; }
+.rates-table tbody tr:hover { background: #f8fafc; }
+.rates-table td { padding: .65rem 1rem; vertical-align: middle; }
+
+.currency-cell { display: flex; align-items: center; gap: .5rem; }
+.currency-code { font-weight: 700; font-size: .9rem; color: var(--text); }
+.badge-best-buy {
+    font-size: .65rem; font-weight: 700;
+    background: #dcfce7; color: #15803d;
+    padding: .15rem .45rem; border-radius: 4px;
+    border: 1px solid #bbf7d0;
+}
+.badge-best-sell {
+    font-size: .65rem; font-weight: 700;
+    background: #e0f2fe; color: #0369a1;
+    padding: .15rem .45rem; border-radius: 4px;
+    border: 1px solid #bae6fd;
+}
+
+.rate-buy { font-weight: 700; color: var(--success); font-variant-numeric: tabular-nums; }
+.rate-sell { font-weight: 700; color: var(--info); font-variant-numeric: tabular-nums; }
+.rate-spread { color: var(--text-muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
+.rate-date { color: var(--text-muted); font-size: .78rem; }
+
+.btn-history {
+    font-size: .72rem;
+    padding: .2rem .6rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    background: transparent;
+    text-decoration: none;
+    transition: all .15s;
+    white-space: nowrap;
+}
+.btn-history:hover { border-color: var(--primary); color: var(--primary); background: #eff6ff; }
+
+/* ── Empty state ── */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-muted);
+}
+.empty-state .icon { font-size: 2.5rem; margin-bottom: .75rem; }
+
+/* ── History page ── */
+.history-table thead th {
+    background: #f8fafc;
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--text-muted);
+    padding: .6rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+.history-table tbody td { padding: .65rem 1.25rem; border-bottom: 1px solid #f1f5f9; }
+.history-table tbody tr:last-child td { border-bottom: none; }
+.history-table tbody tr:hover { background: #f8fafc; }
+
+/* ── Footer ── */
+footer { background: transparent; }
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+    .page-header { padding: 1.1rem 1.1rem; }
+    .page-header h4 { font-size: 1.1rem; }
+    .best-rates-grid { grid-template-columns: repeat(2, 1fr); }
+    .rates-table thead th:nth-child(4),
+    .rates-table td:nth-child(4),
+    .rates-table thead th:nth-child(5),
+    .rates-table td:nth-child(5) { display: none; }
 }

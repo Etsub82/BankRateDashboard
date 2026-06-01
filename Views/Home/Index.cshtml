@@ -1,26 +1,106 @@
-﻿@model IEnumerable<BankRateDashboard.Models.Rate>
+﻿@model BankRateDashboard.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Exchange Rates";
+}
 
-<h2>Latest Rates</h2>
-<table class="table">
-    <thead>
-        <tr>
-            <th>Bank</th>
-            <th>Currency</th>
-            <th>Buy</th>
-            <th>Sell</th>
-            <th>Date</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var r in Model)
+<!-- Page header -->
+<div class="page-header">
+    <div>
+        <h4>Ethiopian Bank Exchange Rates</h4>
+        @if (Model.LatestDate != default)
         {
-            <tr>
-                <td>@r.BankName</td>
-                <td>@r.Currency</td>
-                <td>@r.BuyRate</td>
-                <td>@r.SellRate</td>
-                <td>@r.DateScraped.ToLocalTime().ToString("g")</td>
-            </tr>
+            <div class="subtitle">📅 Last updated: @Model.LatestDate.ToString("MMMM dd, yyyy")</div>
         }
-    </tbody>
-</table>
+    </div>
+    <form method="post" asp-action="Refresh">
+        <button type="submit" class="btn-refresh">⟳ Refresh Rates</button>
+    </form>
+</div>
+
+@if (!Model.Rates.Any())
+{
+    <div class="bank-section">
+        <div class="empty-state">
+            <div class="icon">📊</div>
+            <div class="fw-semibold mb-1">No rates available yet</div>
+            <div class="small">Click "Refresh Rates" to fetch the latest data from Ethiopian banks.</div>
+        </div>
+    </div>
+}
+else
+{
+    <!-- Currency filter -->
+    <div class="filter-bar">
+        <span class="filter-label">Filter</span>
+        <a asp-action="Index" class="filter-pill @(Model.SelectedCurrency == null ? "active" : "")">All</a>
+        @foreach (var c in Model.AvailableCurrencies)
+        {
+            <a asp-action="Index" asp-route-currency="@c"
+               class="filter-pill @(Model.SelectedCurrency == c ? "active" : "")">@c</a>
+        }
+    </div>
+
+    <!-- Best buy rates summary -->
+    @if (Model.BestBuyRates.Any())
+    {
+        <div class="best-rates-grid">
+            @foreach (var kvp in Model.BestBuyRates.OrderBy(k => k.Key).Take(6))
+            {
+                <div class="best-rate-card">
+                    <div class="currency">@kvp.Key</div>
+                    <div class="label">Best Buy Rate</div>
+                    <div class="rate">@kvp.Value.Rate.ToString("F4")</div>
+                    <div class="bank">@kvp.Value.BankName</div>
+                </div>
+            }
+        </div>
+    }
+
+    <!-- Rates grouped by bank -->
+    @foreach (var bankGroup in Model.Rates.GroupBy(r => r.BankName).OrderBy(g => g.Key))
+    {
+        <div class="bank-section">
+            <div class="bank-header">
+                <div class="bank-name">@bankGroup.Key</div>
+                <span class="bank-count">@bankGroup.Count() currencies</span>
+            </div>
+            <div class="table-responsive">
+                <table class="rates-table">
+                    <thead>
+                        <tr>
+                            <th>Currency</th>
+                            <th class="text-end">Buy Rate</th>
+                            <th class="text-end">Sell Rate</th>
+                            <th class="text-end">Spread</th>
+                            <th class="text-end">Date</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var rate in bankGroup.GroupBy(r => r.Currency).Select(g => g.First()).OrderBy(r => r.Currency))
+                        {
+                            var spread = rate.SellRate - rate.BuyRate;
+                            var isBestBuy = Model.BestBuyRates.TryGetValue(rate.Currency, out var bb) && bb.BankName == rate.BankName;
+                            var isBestSell = Model.BestSellRates.TryGetValue(rate.Currency, out var bs) && bs.BankName == rate.BankName;
+                            <tr>
+                                <td>
+                                    <div class="currency-cell">
+                                        <span class="currency-code">@rate.Currency</span>
+                                    </div>
+                                </td>
+                                <td class="text-end rate-buy">@rate.BuyRate.ToString("F4")</td>
+                                <td class="text-end rate-sell">@rate.SellRate.ToString("F4")</td>
+                                <td class="text-end rate-spread">@spread.ToString("F4")</td>
+                                <td class="text-end rate-date">@rate.DateScraped.ToString("MMM dd")</td>
+                                <td class="text-end">
+                                    <a asp-action="History" asp-route-bank="@rate.BankName"
+                                       asp-route-currency="@rate.Currency" class="btn-history">History</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+}

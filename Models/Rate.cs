@@ -6,7 +6,7 @@ namespace BankRateDashboard.Models
     {
         public int Id { get; set; }
         public string BankName { get; set; } = string.Empty;
-        public string Currency { get; set; } = string.Empty; // e.g. "USD"
+        public string Currency { get; set; } = string.Empty;
         public decimal BuyRate { get; set; }
         public decimal SellRate { get; set; }
         public DateTime DateScraped { get; set; }
